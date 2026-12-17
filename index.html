@@ -1,0 +1,1175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Niket &amp; Bhumika — Engagement Invitation</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Great Vibes & Italianno for Calligraphy, Cormorant Garamond for Editorial Serif, Montserrat for Clean UI -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Great+Vibes&family=Italianno&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ivory: '#FAF6EE',
+            champagne: '#F3EAD8',
+            gold: {
+              DEFAULT: '#C59B4A',
+              bright: '#D4AF37',
+              light: '#E3C98B',
+              dark: '#9A742C',
+            },
+            burgundy: {
+              DEFAULT: '#6B1D2F',
+              light: '#8A2B41',
+              dark: '#4A111F',
+            },
+            charcoal: '#2C2523',
+            sage: '#6E7F5E',
+            blush: '#F2C6C2',
+          },
+          fontFamily: {
+            script: ['"Great Vibes"', 'cursive'],
+            couple: ['"Italianno"', 'cursive'],
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Montserrat"', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    :root {
+      --ivory: #FAF6EE;
+      --champagne: #F3EAD8;
+      --gold: #C59B4A;
+      --gold-bright: #D4AF37;
+      --burgundy: #6B1D2F;
+      --charcoal: #2C2523;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background-color: var(--ivory);
+      color: var(--charcoal);
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    /* Warm Ivory & Champagne Watercolor Paper Background */
+    .watercolor-paper {
+      background-color: #FAF6EE;
+      background-image:
+        radial-gradient(circle at 12% 14%, rgba(242, 198, 194, 0.30) 0%, transparent 42%),
+        radial-gradient(circle at 88% 12%, rgba(212, 175, 55, 0.22) 0%, transparent 40%),
+        radial-gradient(circle at 85% 88%, rgba(242, 198, 194, 0.26) 0%, transparent 45%),
+        radial-gradient(circle at 15% 86%, rgba(197, 155, 74, 0.20) 0%, transparent 42%),
+        radial-gradient(circle at 50% 50%, #FFFDF8 0%, #F3EAD8 100%);
+    }
+
+    /* Subtle Paper Grain Overlay */
+    .paper-grain {
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.038'/%3E%3C/svg%3E");
+    }
+
+    /* Gentle Botanical Corner Sway */
+    @keyframes floralSway {
+      0%, 100% {
+        transform: translateY(0px) rotate(0deg);
+      }
+      50% {
+        transform: translateY(-5px) rotate(1.4deg);
+      }
+    }
+
+    .floral-sway {
+      animation: floralSway 7.5s ease-in-out infinite;
+    }
+
+    .floral-sway-delayed {
+      animation: floralSway 8.8s ease-in-out 1.6s infinite;
+    }
+
+    /* Envelope Cover Overlay & Flap Transitions */
+    #envelope-overlay {
+      transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.9s ease;
+    }
+
+    #envelope-overlay.opened {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .envelope-flap {
+      transform-origin: top center;
+      transition: transform 0.85s cubic-bezier(0.4, 0, 0.2, 1);
+      backface-visibility: hidden;
+    }
+
+    .envelope-box.opening .envelope-flap {
+      transform: rotateX(180deg);
+      z-index: 1;
+    }
+
+    .envelope-insert {
+      transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.2s;
+    }
+
+    .envelope-box.opening .envelope-insert {
+      transform: translateY(-64px);
+    }
+
+    /* 3D Embossed Burgundy & Gold Wax Seal */
+    .wax-seal-anchor {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 40;
+      pointer-events: none;
+    }
+
+    .wax-seal {
+      background: radial-gradient(circle at 35% 30%, #8A2B41 0%, #6E1423 58%, #520C18 100%);
+      box-shadow:
+        0 10px 24px rgba(74, 17, 31, 0.42),
+        inset 0 2px 5px rgba(255, 255, 255, 0.32),
+        inset 0 -4px 8px rgba(42, 8, 16, 0.65);
+      transition: transform 0.35s ease, box-shadow 0.35s ease;
+    }
+
+    .envelope-box:hover .wax-seal,
+    .envelope-box:focus-visible .wax-seal {
+      transform: scale(1.06);
+      box-shadow:
+        0 14px 30px rgba(74, 17, 31, 0.52),
+        inset 0 2px 6px rgba(255, 255, 255, 0.42),
+        inset 0 -4px 8px rgba(42, 8, 16, 0.65);
+    }
+
+    .seal-monogram {
+      font-size: clamp(1.25rem, 3.2vw, 1.55rem);
+      line-height: 1;
+      white-space: nowrap;
+      text-shadow: 0 1px 2px rgba(42, 8, 16, 0.75);
+    }
+
+    /* Animated Scroll-Down Hand Gesture */
+    @keyframes scrollHandSwipe {
+      0%, 100% {
+        transform: translateY(-6px);
+        opacity: 0.7;
+      }
+      10%, 90%  {
+        transform: translateY(10px);
+        opacity: 1;
+      }
+    }
+
+    .scroll-hand-anim {
+      animation: scrollHandSwipe 2s ease-in-out infinite;
+
+    }
+
+    /* Staggered Card Content Reveal */
+    .reveal-item {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.85s ease, transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    body.card-revealed .reveal-item {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .delay-1 { transition-delay: 0.12s; }
+    .delay-2 { transition-delay: 0.24s; }
+    .delay-3 { transition-delay: 0.36s; }
+    .delay-4 { transition-delay: 0.48s; }
+    .delay-5 { transition-delay: 0.60s; }
+    .delay-6 { transition-delay: 0.72s; }
+
+    /* Desktop Subtle 3D Card Tilt */
+    #invitation-card {
+      transform-style: preserve-3d;
+      transition: transform 0.25s ease-out, box-shadow 0.3s ease;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #FAF6EE;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #C59B4A;
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body class="watercolor-paper paper-grain antialiased selection:bg-blush/50 selection:text-burgundy">
+
+  <!-- Particle Canvas for Floating Gold Sparkles & Celebratory Petals -->
+  <canvas id="particle-canvas" class="fixed inset-0 w-full h-full pointer-events-none z-50"></canvas>
+
+  <!-- Transient Scroll Down Hand Gesture (auto-hides after 1s of opening) -->
+  <div id="scroll-notify" aria-hidden="true"
+       class="fixed bottom-10 left-1/2 -translate-x-1/2 z-50 flex flex-col items-center justify-center opacity-0 pointer-events-none transition-all duration-300 translate-y-3">
+    <div class="w-14 h-20 rounded-full bg-burgundy/80 backdrop-blur-sm border border-gold-bright/70 shadow-2xl flex flex-col items-center justify-center gap-1">
+      <span class="scroll-hand-anim text-2xl leading-none select-none">👆</span>
+      <svg class="w-4 h-4 text-gold-light animate-bounce shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M19 14l-7 7m0 0l-7-7" />
+      </svg>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       1. WAX-SEALED ENVELOPE COVER OVERLAY
+       ========================================================= -->
+  <div id="envelope-overlay"
+       class="fixed inset-0 z-30 flex flex-col items-center justify-center px-4 py-8 watercolor-paper paper-grain">
+    <!-- Tactile Parchment Envelope -->
+    <div id="envelope-trigger" role="button" tabindex="0" aria-label="Open Engagement Invitation Envelope"
+         class="envelope-box relative w-full max-w-[440px] aspect-[4/3] cursor-pointer select-none focus:outline-none">
+
+      <!-- Envelope Outer Back & Shadow -->
+      <div class="absolute inset-0 rounded-2xl bg-gradient-to-br from-[#F7EFE0] via-[#EFE3CC] to-[#E6D4B5] shadow-[0_24px_55px_rgba(74,52,23,0.25)] border border-gold/50 overflow-hidden">
+
+        <!-- Inner Gold Trim Frame -->
+        <div class="absolute inset-2.5 rounded-xl border border-gold/35 pointer-events-none"></div>
+
+        <!-- Rising Inner Invitation Preview Card -->
+        <div class="envelope-insert absolute inset-x-5 top-5 bottom-4 rounded-xl bg-[#FFFDF8] border border-gold/45 shadow-md flex flex-col items-center justify-start pt-5 px-4 text-center z-10">
+          <p class="font-sans uppercase tracking-[0.2em] text-[9px] text-gold-dark font-semibold">
+            Engagement Invitation
+          </p>
+          <p class="font-couple text-4xl sm:text-5xl text-burgundy mt-1">
+            Niket &amp; Bhumika
+          </p>
+          <p class="font-serif italic text-xs sm:text-sm text-charcoal/80 mt-0.5">
+            Monday, 21-12-2026 • 4:30 PM
+          </p>
+        </div>
+
+        <!-- Envelope Left & Right Side Folds -->
+        <svg class="absolute inset-0 w-full h-full z-20 pointer-events-none" viewBox="0 0 400 300" preserveAspectRatio="none">
+          <polygon points="0,0 200,150 0,300" fill="#F2E6D0" stroke="#C59B4A" stroke-opacity="0.35" stroke-width="1" />
+          <polygon points="400,0 200,150 400,300" fill="#ECE0C8" stroke="#C59B4A" stroke-opacity="0.35" stroke-width="1" />
+          <!-- Bottom Envelope Pocket Flap -->
+          <polygon points="0,300 200,150 400,300" fill="#F7EFE0" stroke="#C59B4A" stroke-opacity="0.55" stroke-width="1.2" />
+        </svg>
+
+        <!-- Top Hinged Triangular Envelope Flap -->
+        <div class="envelope-flap absolute inset-x-0 top-0 h-1/2 z-30 pointer-events-none">
+          <svg class="w-full h-full drop-shadow-[0_6px_12px_rgba(74,52,23,0.16)]" viewBox="0 0 400 150" preserveAspectRatio="none">
+            <polygon points="0,0 400,0 200,150" fill="#F5EBDA" stroke="#C59B4A" stroke-width="1.4" />
+            <polygon points="14,5 386,5 200,140" fill="none" stroke="#D4AF37" stroke-opacity="0.45" stroke-width="0.9" />
+          </svg>
+        </div>
+
+        <!-- Tactile 3D Burgundy & Gold Embossed Wax Seal -->
+        <div class="wax-seal-anchor">
+          <div class="wax-seal w-24 h-24 sm:w-28 sm:h-28 rounded-full flex items-center justify-center border-2 border-gold-bright/75">
+            <div class="w-[82px] h-[82px] sm:w-24 sm:h-24 rounded-full border border-gold-light/70 flex items-center justify-center text-center px-1">
+              <span class="seal-monogram font-couple text-gold-light tracking-normal">
+                N &amp; B
+              </span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Action Button Below Envelope -->
+    <button id="open-btn-text" type="button"
+            class="mt-7 sm:mt-8 inline-flex items-center gap-2.5 px-7 py-3 rounded-full bg-burgundy hover:bg-burgundy-light text-ivory font-sans text-xs sm:text-sm uppercase tracking-[0.18em] font-medium shadow-lg border border-gold-bright/55 transition-all hover:-translate-y-0.5 active:translate-y-0">
+      <span>Tap to Open Invitation</span>
+      <svg class="w-4 h-4 text-gold-light" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+      </svg>
+    </button>
+  </div>
+
+  <!-- =========================================================
+       2. TOP UTILITY BAR (Chimes Toggle & Replay Envelope)
+       ========================================================= -->
+  <header class="sticky top-0 z-20 w-full backdrop-blur-md bg-ivory/85 border-b border-gold/30">
+    <div class="max-w-3xl mx-auto px-3 sm:px-5 py-2.5 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2">
+        <span class="w-2 h-2 rounded-full bg-gold-bright animate-pulse"></span>
+        <span class="font-couple text-2xl sm:text-3xl text-burgundy font-medium leading-none">
+          Niket &amp; Bhumika
+        </span>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <!-- Celestial Wind Chimes & Pad Toggle -->
+        <button id="music-toggle" type="button" aria-pressed="false"
+                class="flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-sans font-medium bg-champagne/95 hover:bg-gold/20 text-charcoal border border-gold/50 transition-colors shadow-xs">
+          <svg id="music-icon-off" class="w-3.5 h-3.5 text-burgundy shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M17 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2" />
+          </svg>
+          <svg id="music-icon-on" class="w-3.5 h-3.5 text-burgundy shrink-0 hidden animate-bounce" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3" />
+          </svg>
+          <span id="music-label">Chimes: Off</span>
+        </button>
+
+        <!-- Replay Envelope Button -->
+        <button id="replay-envelope-btn" type="button"
+                class="flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-sans font-medium bg-ivory hover:bg-champagne text-burgundy border border-gold/50 transition-colors shadow-xs">
+          <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+          </svg>
+          <span>Replay Envelope</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- =========================================================
+       3. MAIN INVITATION CARD & INTERACTIVE EVENT DETAILS
+       ========================================================= -->
+  <main class="relative z-10 max-w-2xl mx-auto px-3 sm:px-6 pt-6 pb-16">
+
+    <!-- LUXURY FLORAL GOLD-ARCHED INVITATION CARD -->
+    <article id="invitation-card"
+             class="relative w-full rounded-[28px] bg-[#FCF9F2] shadow-[0_22px_65px_-15px_rgba(88,63,31,0.24)] border border-gold/45 overflow-hidden px-5 py-10 sm:px-12 sm:py-14">
+
+      <!-- Inner Soft Watercolor Wash -->
+      <div class="absolute inset-0 pointer-events-none opacity-80"
+           style="background:
+             radial-gradient(circle at 12% 10%, rgba(242,198,194,0.35) 0%, transparent 38%),
+             radial-gradient(circle at 88% 10%, rgba(212,175,55,0.28) 0%, transparent 38%),
+             radial-gradient(circle at 12% 90%, rgba(212,175,55,0.25) 0%, transparent 38%),
+             radial-gradient(circle at 88% 90%, rgba(242,198,194,0.35) 0%, transparent 38%);">
+      </div>
+
+      <!-- Double Cathedral / Arched Gold Border SVG -->
+      <svg class="absolute inset-2 sm:inset-3.5 w-[calc(100%-16px)] sm:w-[calc(100%-28px)] h-[calc(100%-16px)] sm:h-[calc(100%-28px)] pointer-events-none"
+           viewBox="0 0 600 880" preserveAspectRatio="none" fill="none">
+        <!-- Outer Frame -->
+        <rect x="6" y="6" width="588" height="868" rx="18" stroke="#C59B4A" stroke-width="1.4" stroke-opacity="0.72" />
+        <rect x="13" y="13" width="574" height="854" rx="14" stroke="#D4AF37" stroke-width="0.85" stroke-opacity="0.55" />
+
+        <!-- Double Cathedral Arch -->
+        <path d="M 32 856 L 32 270 C 32 115, 150 28, 300 28 C 450 28, 568 115, 568 270 L 568 856 Z"
+              stroke="#C59B4A" stroke-width="1.6" stroke-opacity="0.88" />
+        <path d="M 42 848 L 42 274 C 42 126, 156 40, 300 40 C 444 40, 558 126, 558 274 L 558 848 Z"
+              stroke="#D4AF37" stroke-width="0.95" stroke-opacity="0.62" />
+
+        <!-- Side Lattice Diamond Accents -->
+        <path d="M 24 440 L 37 424 L 50 440 L 37 456 Z" stroke="#C59B4A" stroke-width="1.2" fill="#FCF9F2" />
+        <path d="M 550 440 L 563 424 L 576 440 L 563 456 Z" stroke="#C59B4A" stroke-width="1.2" fill="#FCF9F2" />
+      </svg>
+
+      <!-- Reusable Inline SVG Botanical Bouquet Definitions -->
+      <svg width="0" height="0" class="hidden" aria-hidden="true">
+        <defs>
+          <!-- Blush Pink Blossom -->
+          <g id="blush-blossom">
+            <circle cx="0" cy="0" r="24" fill="#F4C7C3" opacity="0.88" />
+            <path d="M0,-22 C14,-22 22,-10 18,4 C14,18 -4,22 -16,14 C-24,6 -20,-16 0,-22 Z" fill="#F8D7D4" />
+            <path d="M-14,-8 C-8,-18 10,-16 14,-4 C18,8 4,16 -8,12 C-16,8 -18,-2 -14,-8 Z" fill="#EBA6A0" opacity="0.72" />
+            <path d="M-8,-4 C-4,-11 6,-10 9,-2 C11,5 2,10 -5,7 C-10,4 -11,-1 -8,-4 Z" fill="#D9827B" opacity="0.78" />
+            <circle cx="0" cy="0" r="3.6" fill="#C59B4A" />
+          </g>
+
+          <!-- Ivory Rose -->
+          <g id="ivory-rose">
+            <ellipse cx="0" cy="-14" rx="11" ry="15" fill="#FFFDF8" stroke="#E5D5BE" stroke-width="0.8" />
+            <ellipse cx="13" cy="-4" rx="11" ry="15" transform="rotate(72 13 -4)" fill="#FBF4E8" stroke="#E5D5BE" stroke-width="0.8" />
+            <ellipse cx="8" cy="12" rx="11" ry="15" transform="rotate(144 8 12)" fill="#FFFDF8" stroke="#E5D5BE" stroke-width="0.8" />
+            <ellipse cx="-8" cy="12" rx="11" ry="15" transform="rotate(216 -8 12)" fill="#FBF4E8" stroke="#E5D5BE" stroke-width="0.8" />
+            <ellipse cx="-13" cy="-4" rx="11" ry="15" transform="rotate(288 -13 -4)" fill="#FFFDF8" stroke="#E5D5BE" stroke-width="0.8" />
+            <circle cx="0" cy="0" r="6" fill="#E3C98B" />
+            <circle cx="0" cy="0" r="3" fill="#9A742C" />
+          </g>
+
+          <!-- Champagne Peach Blossom -->
+          <g id="peach-blossom">
+            <circle cx="0" cy="-11" r="9" fill="#F7CFAF" opacity="0.92" />
+            <circle cx="10" cy="-3" r="9" fill="#F5C39D" opacity="0.92" />
+            <circle cx="6" cy="9" r="9" fill="#F7CFAF" opacity="0.92" />
+            <circle cx="-6" cy="9" r="9" fill="#F5C39D" opacity="0.92" />
+            <circle cx="-10" cy="-3" r="9" fill="#F7CFAF" opacity="0.92" />
+            <circle cx="0" cy="0" r="4.5" fill="#C59B4A" />
+          </g>
+
+          <!-- Olive Foliage Leaf -->
+          <g id="olive-leaf">
+            <path d="M0,0 C10,-12 28,-12 38,0 C28,12 10,12 0,0 Z" fill="#6E7F5E" opacity="0.86" />
+            <path d="M2,0 L35,0" stroke="#536246" stroke-width="0.85" />
+          </g>
+
+          <!-- Corner Botanical Bouquet -->
+          <g id="corner-bouquet">
+            <path d="M12,12 Q65,25 125,18" stroke="#6E7F5E" stroke-width="1.4" fill="none" />
+            <path d="M12,12 Q25,70 18,132" stroke="#6E7F5E" stroke-width="1.4" fill="none" />
+            <path d="M15,15 Q55,55 82,82" stroke="#7D8F69" stroke-width="1.2" fill="none" />
+
+            <use href="#olive-leaf" transform="translate(55,16) rotate(-18) scale(0.95)" />
+            <use href="#olive-leaf" transform="translate(88,18) rotate(12) scale(0.85)" />
+            <use href="#olive-leaf" transform="translate(112,16) rotate(-8) scale(0.75)" />
+            <use href="#olive-leaf" transform="translate(18,58) rotate(102) scale(0.95)" />
+            <use href="#olive-leaf" transform="translate(20,92) rotate(72) scale(0.85)" />
+            <use href="#olive-leaf" transform="translate(16,116) rotate(95) scale(0.72)" />
+            <use href="#olive-leaf" transform="translate(56,52) rotate(42) scale(0.85)" />
+
+            <!-- Gold Accent Berries -->
+            <circle cx="102" cy="10" r="2.5" fill="#C59B4A" />
+            <circle cx="108" cy="14" r="2" fill="#D4AF37" />
+            <circle cx="10" cy="104" r="2.5" fill="#C59B4A" />
+            <circle cx="14" cy="110" r="2" fill="#D4AF37" />
+            <circle cx="78" cy="76" r="2.5" fill="#C59B4A" />
+
+            <!-- Blossoms & Roses -->
+            <use href="#peach-blossom" transform="translate(68,26) scale(0.95)" />
+            <use href="#ivory-rose" transform="translate(26,68) scale(0.95)" />
+            <use href="#blush-blossom" transform="translate(36,36) scale(1.15)" />
+            <use href="#ivory-rose" transform="translate(58,56) scale(0.78)" />
+          </g>
+        </defs>
+      </svg>
+
+      <!-- Four Corner Botanical Floral Bouquets -->
+      <svg class="floral-sway absolute top-1 left-1 w-32 h-32 sm:w-44 sm:h-44 pointer-events-none" viewBox="0 0 150 150">
+        <use href="#corner-bouquet" />
+      </svg>
+      <svg class="floral-sway-delayed absolute top-1 right-1 w-32 h-32 sm:w-44 sm:h-44 pointer-events-none -scale-x-100" viewBox="0 0 150 150">
+        <use href="#corner-bouquet" />
+      </svg>
+      <svg class="floral-sway-delayed absolute bottom-1 left-1 w-32 h-32 sm:w-44 sm:h-44 pointer-events-none -scale-y-100" viewBox="0 0 150 150">
+        <use href="#corner-bouquet" />
+      </svg>
+      <svg class="floral-sway absolute bottom-1 right-1 w-32 h-32 sm:w-44 sm:h-44 pointer-events-none -scale-x-100 -scale-y-100" viewBox="0 0 150 150">
+        <use href="#corner-bouquet" />
+      </svg>
+
+      <!-- =========================================================
+           INVITATION CONTENT BODY
+           ========================================================= -->
+      <div class="relative z-10 flex flex-col items-center text-center pt-12 sm:pt-16 pb-6 px-2 sm:px-6">
+
+        <!-- Top Invitation Line -->
+        <p class="reveal-item delay-1 max-w-md text-lg sm:text-[21px] leading-snug text-charcoal font-medium">
+          With love and blessings from our families,<br />
+          we joyfully invite you to the  ceremony of
+        </p>
+
+        <!-- Interlocking Gold Diamond-Ring Emblem -->
+        <div class="reveal-item delay-2 my-5 sm:my-6 flex items-center justify-center gap-3 w-full max-w-xs">
+          <span class="h-[1px] flex-1 bg-gradient-to-r from-transparent to-gold"></span>
+          <svg class="w-16 h-12 sm:w-20 sm:h-14 drop-shadow-sm" viewBox="0 0 96 64" fill="none">
+            <defs>
+              <linearGradient id="ringGold" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#E3C98B" />
+                <stop offset="45%" stop-color="#D4AF37" />
+                <stop offset="100%" stop-color="#9A742C" />
+              </linearGradient>
+            </defs>
+            <!-- Left Ring -->
+            <circle cx="38" cy="40" r="16" stroke="url(#ringGold)" stroke-width="3.5" />
+            <circle cx="38" cy="40" r="13.5" stroke="#FFFDF8" stroke-width="0.6" stroke-opacity="0.75" />
+            <!-- Right Ring -->
+            <circle cx="58" cy="40" r="16" stroke="url(#ringGold)" stroke-width="3.5" />
+            <circle cx="58" cy="40" r="13.5" stroke="#FFFDF8" stroke-width="0.6" stroke-opacity="0.75" />
+            <!-- Solitaire Diamond -->
+            <polygon points="58,10 66,17 58,24 50,17" fill="#FFFDF9" stroke="url(#ringGold)" stroke-width="1.6" />
+            <line x1="50" y1="17" x2="66" y2="17" stroke="#C59B4A" stroke-width="1" />
+            <line x1="58" y1="10" x2="58" y2="24" stroke="#C59B4A" stroke-width="0.9" />
+            <!-- Sparkle Rays -->
+            <line x1="58" y1="3" x2="58" y2="7" stroke="#D4AF37" stroke-width="1.4" stroke-linecap="round" />
+            <line x1="45" y1="8" x2="48" y2="11" stroke="#D4AF37" stroke-width="1.4" stroke-linecap="round" />
+            <line x1="71" y1="8" x2="68" y2="11" stroke="#D4AF37" stroke-width="1.4" stroke-linecap="round" />
+          </svg>
+          <span class="h-[1px] flex-1 bg-gradient-to-l from-transparent to-gold"></span>
+        </div>
+
+        <!-- Couple Names: Niket and Bhumika -->
+        <div class="reveal-item delay-3 my-1 sm:my-2">
+          <h2 class="font-couple text-6xl sm:text-7xl md:text-[84px] text-burgundy leading-[1.08] tracking-wide drop-shadow-[0_2px_6px_rgba(107,29,47,0.12)]">
+            Niket
+          </h2>
+
+          <div class="flex items-center justify-center gap-3 my-1">
+            <span class="h-[1px] w-12 sm:w-16 bg-gold/75"></span>
+            <span class="font-serif italic text-2xl sm:text-3xl text-gold-dark font-medium">and</span>
+            <span class="h-[1px] w-12 sm:w-16 bg-gold/75"></span>
+          </div>
+
+          <h2 class="font-couple text-6xl sm:text-7xl md:text-[84px] text-burgundy leading-[1.08] tracking-wide drop-shadow-[0_2px_6px_rgba(107,29,47,0.12)]">
+            Bhumika
+          </h2>
+        </div>
+
+        <!-- Subtitle -->
+        <p class="reveal-item delay-4 mt-4 sm:mt-5 text-lg sm:text-[21px] text-charcoal font-medium max-w-md">
+          Come celebrate the beginning of our forever together.
+        </p>
+
+        <!-- Gold Botanical Divider -->
+        <div class="reveal-item delay-4 my-5 sm:my-6 flex items-center justify-center w-full max-w-xs" aria-hidden="true">
+          <svg class="w-48 h-8 text-gold" viewBox="0 0 220 36" fill="none">
+            <path d="M110 22 C88 18, 52 16, 16 24" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" />
+            <path d="M110 22 C132 18, 168 16, 204 24" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" />
+            <path d="M84 19 C78 12, 70 11, 66 15 C72 18, 78 19, 84 19 Z" fill="currentColor" opacity="0.72" />
+            <path d="M62 19 C56 12, 48 12, 44 16 C50 19, 56 19, 62 19 Z" fill="currentColor" opacity="0.72" />
+            <path d="M72 20 C66 26, 58 27, 54 24 C60 21, 66 20, 72 20 Z" fill="currentColor" opacity="0.58" />
+            <path d="M136 19 C142 12, 150 11, 154 15 C148 18, 142 19, 136 19 Z" fill="currentColor" opacity="0.72" />
+            <path d="M158 19 C164 12, 172 12, 176 16 C170 19, 164 19, 158 19 Z" fill="currentColor" opacity="0.72" />
+            <path d="M148 20 C154 26, 162 27, 166 24 C160 21, 154 20, 148 20 Z" fill="currentColor" opacity="0.58" />
+            <polygon points="110,16 114,22 110,28 106,22" fill="#D4AF37" />
+          </svg>
+        </div>
+
+        <!-- Date & Time Two-Column Section -->
+        <div class="reveal-item delay-5 w-full max-w-md grid grid-cols-2 items-center py-2 relative">
+          <!-- Center Vertical Divider -->
+          <div class="absolute left-1/2 top-2 bottom-2 w-[1px] bg-gold/65 -translate-x-1/2"></div>
+
+          <!-- Date Column -->
+          <div class="flex flex-col items-center px-2 sm:px-4">
+            <svg class="w-7 h-7 sm:w-8 sm:h-8 text-gold-dark mb-2" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+              <rect x="3" y="4" width="18" height="18" rx="3" />
+              <line x1="16" y1="2" x2="16" y2="6" />
+              <line x1="8" y1="2" x2="8" y2="6" />
+              <line x1="3" y1="10" x2="21" y2="10" />
+              <circle cx="8" cy="14" r="1" fill="currentColor" />
+              <circle cx="12" cy="14" r="1" fill="currentColor" />
+              <circle cx="16" cy="14" r="1" fill="currentColor" />
+              <circle cx="8" cy="18" r="1" fill="currentColor" />
+              <circle cx="12" cy="18" r="1" fill="currentColor" />
+            </svg>
+            <p class="text-lg sm:text-2xl font-semibold text-charcoal leading-tight">
+              Monday,<br />
+              21-12-2026
+            </p>
+          </div>
+
+          <!-- Time Column -->
+          <div class="flex flex-col items-center px-2 sm:px-4">
+            <svg class="w-7 h-7 sm:w-8 sm:h-8 text-gold-dark mb-2" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="9" />
+              <polyline points="12 7 12 12 15 14" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            <p class="text-xl sm:text-2xl font-semibold text-charcoal tracking-wide">
+              4:30 PM
+            </p>
+          </div>
+        </div>
+
+        <!-- Venue Section -->
+        <div class="reveal-item delay-6 mt-6 sm:mt-7 flex flex-col items-center">
+          <div class="flex items-center gap-1.5 mb-1.5">
+            <svg class="w-5 h-5 sm:w-6 sm:h-6 text-gold-dark" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 010-5 2.5 2.5 0 010 5z" />
+            </svg>
+            <h3 class="font-script text-3xl sm:text-4xl text-burgundy">Venue</h3>
+          </div>
+
+          <p class="text-lg sm:text-2xl font-semibold text-charcoal leading-snug max-w-sm">
+            Near Thakurwadi Samaj Hall,<br />
+            Thakurwadi, Dahanu
+          </p>
+
+          <!-- Closing Line -->
+          <p class="mt-5 sm:mt-6 italic text-base sm:text-xl text-charcoal/90">
+            Warmly awaiting your presence.
+          </p>
+        </div>
+
+      </div>
+    </article>
+
+    <!-- =========================================================
+         4. LIVE COUNTDOWN TIMER SECTION
+         ========================================================= -->
+    <section aria-label="Countdown to Engagement"
+             class="mt-6 rounded-3xl bg-[#FCF9F2]/90 backdrop-blur-sm border border-gold/45 shadow-lg p-5 sm:p-7 text-center">
+      <p class="font-sans uppercase tracking-[0.22em] text-[10px] sm:text-xs text-gold-dark font-semibold mb-1">
+        Counting Down To The Celebration
+      </p>
+      <h3 class="font-serif italic text-2xl sm:text-3xl text-burgundy mb-4">
+        Monday, 21 December 2026 • 4:30 PM
+      </h3>
+
+      <div id="countdown-grid" class="grid grid-cols-4 gap-2.5 sm:gap-4 max-w-md mx-auto">
+        <div class="rounded-2xl bg-champagne/85 border border-gold/40 py-3 px-2 shadow-inner">
+          <span id="cd-days" class="block font-serif text-2xl sm:text-4xl font-bold text-burgundy">00</span>
+          <span class="font-sans text-[10px] sm:text-xs uppercase tracking-wider text-charcoal/75">Days</span>
+        </div>
+        <div class="rounded-2xl bg-champagne/85 border border-gold/40 py-3 px-2 shadow-inner">
+          <span id="cd-hours" class="block font-serif text-2xl sm:text-4xl font-bold text-burgundy">00</span>
+          <span class="font-sans text-[10px] sm:text-xs uppercase tracking-wider text-charcoal/75">Hours</span>
+        </div>
+        <div class="rounded-2xl bg-champagne/85 border border-gold/40 py-3 px-2 shadow-inner">
+          <span id="cd-minutes" class="block font-serif text-2xl sm:text-4xl font-bold text-burgundy">00</span>
+          <span class="font-sans text-[10px] sm:text-xs uppercase tracking-wider text-charcoal/75">Minutes</span>
+        </div>
+        <div class="rounded-2xl bg-champagne/85 border border-gold/40 py-3 px-2 shadow-inner">
+          <span id="cd-seconds" class="block font-serif text-2xl sm:text-4xl font-bold text-burgundy">00</span>
+          <span class="font-sans text-[10px] sm:text-xs uppercase tracking-wider text-charcoal/75">Seconds</span>
+        </div>
+      </div>
+
+      <p id="countdown-status" class="hidden mt-3 font-serif italic text-lg text-burgundy font-medium"></p>
+    </section>
+
+    <!-- =========================================================
+         5. SAVE TO CALENDAR & GOOGLE MAPS BUTTONS
+         ========================================================= -->
+    <section aria-label="Event Quick Actions"
+             class="mt-5 grid grid-cols-1 sm:grid-cols-3 gap-3">
+      <!-- Save to Calendar (.ics) -->
+      <button id="add-calendar-btn" type="button"
+              class="flex items-center justify-center gap-2 py-3.5 px-4 rounded-2xl bg-burgundy hover:bg-burgundy-light text-ivory font-sans text-xs sm:text-sm font-medium shadow-md border border-gold-bright/45 transition-all hover:-translate-y-0.5 active:translate-y-0">
+        <svg class="w-4 h-4 text-gold-light shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+        </svg>
+        <span>Save to Calendar</span>
+      </button>
+
+      <!-- Open in Google Maps -->
+      <a href="https://www.google.com/maps/search/?api=1&query=Thakurwadi+Samaj+Hall,+Thakurwadi,+Dahanu"
+         target="_blank" rel="noopener noreferrer"
+         class="flex items-center justify-center gap-2 py-3.5 px-4 rounded-2xl bg-[#FCF9F2] hover:bg-champagne text-charcoal font-sans text-xs sm:text-sm font-medium shadow-sm border border-gold/50 transition-all hover:-translate-y-0.5 active:translate-y-0">
+        <svg class="w-4 h-4 text-burgundy shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+          <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+        </svg>
+        <span>Open in Google Maps</span>
+      </a>
+
+      
+    </section>
+
+    <!-- Footer Signature -->
+    <footer class="mt-8 text-center text-charcoal/70 font-serif italic text-base">
+      <p>Niket &amp; Bhumika • 21-12-2026 • Dahanu</p>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* =========================================================
+         A. TOAST CONFIRMATION UTILITY
+         ========================================================= */
+      const toastEl = document.getElementById('toast');
+      const toastMsgEl = document.getElementById('toast-message');
+      let toastTimer = null;
+
+      function showToast(message) {
+        toastMsgEl.textContent = message;
+        toastEl.classList.remove('opacity-0', 'translate-y-3');
+        toastEl.classList.add('opacity-100', 'translate-y-0');
+        // Start fade-out so the hand gesture disappears after 1 second
+        scrollNotifyTimer = setTimeout(() => {
+          scrollNotifyEl.classList.add('opacity-0', 'translate-y-3');
+          scrollNotifyEl.classList.remove('opacity-100', 'translate-y-0');
+        }, 1000);
+      }
+
+      /* =========================================================
+         B. AMBIENT SPARKLES & CELEBRATORY PETALS PARTICLE ENGINE
+         ========================================================= */
+      const canvas = document.getElementById('particle-canvas');
+      const ctx = canvas.getContext('2d');
+      let particles = [];
+
+      function resizeCanvas() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+      }
+      window.addEventListener('resize', resizeCanvas);
+      resizeCanvas();
+
+      function initAmbientSparkles() {
+        const count = Math.min(30, Math.floor(window.innerWidth / 34));
+        for (let i = 0; i < count; i++) {
+          particles.push({
+            type: 'sparkle',
+            x: Math.random() * canvas.width,
+            y: Math.random() * canvas.height,
+            r: Math.random() * 2.2 + 0.8,
+            vx: (Math.random() - 0.5) * 0.25,
+            vy: -Math.random() * 0.35 - 0.1,
+            alpha: Math.random() * 0.6 + 0.2,
+            phase: Math.random() * Math.PI * 2,
+          });
+        }
+      }
+
+      function triggerCelebrationBurst() {
+        const colors = ['#F2C6C2', '#EBA6A0', '#E3C98B', '#D4AF37', '#F8DFC8'];
+        const centerX = canvas.width / 2;
+        const centerY = canvas.height * 0.42;
+
+        for (let i = 0; i < 60; i++) {
+          const angle = Math.random() * Math.PI * 2;
+          const speed = Math.random() * 5.8 + 1.8;
+          particles.push({
+            type: 'petal',
+            x: centerX + (Math.random() - 0.5) * 85,
+            y: centerY + (Math.random() - 0.5) * 55,
+            w: Math.random() * 8 + 5,
+            h: Math.random() * 5 + 3,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed - 2.3,
+            gravity: 0.085,
+            rotation: Math.random() * Math.PI * 2,
+            vRot: (Math.random() - 0.5) * 0.12,
+            color: colors[Math.floor(Math.random() * colors.length)],
+            alpha: 1,
+            decay: Math.random() * 0.008 + 0.006,
+          });
+        }
+      }
+
+      function animateParticles() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+        for (let i = particles.length - 1; i >= 0; i--) {
+          const p = particles[i];
+
+          if (p.type === 'sparkle') {
+            p.x += p.vx;
+            p.y += p.vy;
+            p.phase += 0.03;
+
+            if (p.y < -10) p.y = canvas.height + 10;
+            if (p.x < -10) p.x = canvas.width + 10;
+            if (p.x > canvas.width + 10) p.x = -10;
+
+            const twinkle = p.alpha * (0.65 + 0.35 * Math.sin(p.phase));
+            ctx.save();
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+            ctx.fillStyle = `rgba(212, 175, 55, ${twinkle})`;
+            ctx.fill();
+            ctx.restore();
+          } else if (p.type === 'petal') {
+            p.x += p.vx;
+            p.y += p.vy;
+            p.vy += p.gravity;
+            p.vx *= 0.985;
+            p.rotation += p.vRot;
+            p.alpha -= p.decay;
+
+            if (p.alpha <= 0 || p.y > canvas.height + 20) {
+              particles.splice(i, 1);
+              continue;
+            }
+
+            ctx.save();
+            ctx.translate(p.x, p.y);
+            ctx.rotate(p.rotation);
+            ctx.globalAlpha = Math.max(0, p.alpha);
+            ctx.fillStyle = p.color;
+            ctx.beginPath();
+            ctx.ellipse(0, 0, p.w, p.h, 0, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.restore();
+          }
+        }
+
+        requestAnimationFrame(animateParticles);
+      }
+
+      initAmbientSparkles();
+      animateParticles();
+
+      /* =========================================================
+         C. CELESTIAL WIND CHIMES & PAD (WEB AUDIO API)
+         ========================================================= */
+      const musicToggle = document.getElementById('music-toggle');
+      const musicLabel = document.getElementById('music-label');
+      const musicIconOff = document.getElementById('music-icon-off');
+      const musicIconOn = document.getElementById('music-icon-on');
+
+      let audioCtx = null;
+      let masterGain = null;
+      let ambientPadNodes = null;
+      let chimeInterval = null;
+      let isPlaying = false;
+      let chimeStep = 0;
+
+      // Cmaj9 / Lydian pentatonic crystalline chime frequencies (Hz)
+      const LYDIAN_CHIMES = [
+        523.25, // C5
+        659.25, // E5
+        739.99, // F#5 (Lydian shimmer)
+        783.99, // G5
+        987.77, // B5
+        1174.66, // D6
+        1318.51, // E6
+        1479.98, // F#6
+      ];
+
+      function unlockAndCreateAudio() {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContextClass) return false;
+
+        if (!audioCtx) {
+          audioCtx = new AudioContextClass();
+          masterGain = audioCtx.createGain();
+          masterGain.gain.setValueAtTime(0.0001, audioCtx.currentTime);
+          masterGain.connect(audioCtx.destination);
+        }
+
+        if (audioCtx.state === 'suspended') {
+          audioCtx.resume();
+        }
+        return true;
+      }
+
+      function startWarmLydianPad() {
+        stopWarmLydianPad();
+        if (!audioCtx || !masterGain) return;
+
+        const now = audioCtx.currentTime;
+        const padFilter = audioCtx.createBiquadFilter();
+        padFilter.type = 'lowpass';
+        padFilter.frequency.setValueAtTime(520, now);
+        padFilter.Q.setValueAtTime(0.7, now);
+
+        const padGain = audioCtx.createGain();
+        padGain.gain.setValueAtTime(0.0001, now);
+        padGain.gain.exponentialRampToValueAtTime(0.032, now + 1.8);
+
+        padFilter.connect(padGain);
+        padGain.connect(masterGain);
+
+        // Warm Cmaj9 pad voicing: C3, G3, B3, D4
+        const padNotes = [
+          { freq: 130.81, type: 'triangle' },
+          { freq: 196.00, type: 'sine' },
+          { freq: 246.94, type: 'sine' },
+          { freq: 293.66, type: 'triangle' },
+        ];
+
+        const oscillators = padNotes.map((voice, idx) => {
+          const osc = audioCtx.createOscillator();
+          osc.type = voice.type;
+          osc.frequency.setValueAtTime(voice.freq, now);
+          osc.detune.setValueAtTime((idx - 1.5) * 4, now);
+          osc.connect(padFilter);
+          osc.start(now);
+          return osc;
+        });
+
+        ambientPadNodes = { oscillators, padGain };
+      }
+
+      function stopWarmLydianPad() {
+        if (!ambientPadNodes || !audioCtx) return;
+        const { oscillators, padGain } = ambientPadNodes;
+        const now = audioCtx.currentTime;
+
+        try {
+          padGain.gain.cancelScheduledValues(now);
+          padGain.gain.setValueAtTime(Math.max(0.0001, padGain.gain.value), now);
+          padGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.55);
+          oscillators.forEach((osc) => osc.stop(now + 0.6));
+        } catch (err) {
+          // Ignore already stopped oscillators
+        }
+        ambientPadNodes = null;
+      }
+
+      function playChimeCluster() {
+        if (!audioCtx || !masterGain || !isPlaying) return;
+
+        const baseFreq = LYDIAN_CHIMES[chimeStep % LYDIAN_CHIMES.length];
+        const secondFreq = LYDIAN_CHIMES[(chimeStep + 2) % LYDIAN_CHIMES.length];
+        const thirdFreq = LYDIAN_CHIMES[(chimeStep + 4) % LYDIAN_CHIMES.length];
+        const playThreeNotes = chimeStep % 3 === 0;
+        chimeStep++;
+
+        const cluster = playThreeNotes
+          ? [baseFreq, secondFreq, thirdFreq]
+          : [baseFreq, secondFreq];
+
+        const now = audioCtx.currentTime;
+
+        cluster.forEach((freq, idx) => {
+          const startTime = now + idx * 0.16;
+
+          // Fundamental bell tone + subtle harmonic shimmer overtone
+          const mainOsc = audioCtx.createOscillator();
+          const overtoneOsc = audioCtx.createOscillator();
+          const env = audioCtx.createGain();
+          const overtoneGain = audioCtx.createGain();
+
+          mainOsc.type = 'sine';
+          mainOsc.frequency.setValueAtTime(freq, startTime);
+
+          overtoneOsc.type = 'sine';
+          overtoneOsc.frequency.setValueAtTime(freq * 2.0, startTime);
+          overtoneGain.gain.setValueAtTime(0.18, startTime);
+
+          const peakGain = idx === 0 ? 0.065 : idx === 1 ? 0.045 : 0.032;
+          env.gain.setValueAtTime(0.0001, startTime);
+          env.gain.exponentialRampToValueAtTime(peakGain, startTime + 0.035);
+          env.gain.exponentialRampToValueAtTime(0.0001, startTime + 3.4);
+
+          // Subtle stereo panning if supported
+          let outputNode = env;
+          if (typeof audioCtx.createStereoPanner === 'function') {
+            const panner = audioCtx.createStereoPanner();
+            const panValue = idx === 0 ? -0.35 : idx === 1 ? 0.35 : 0.0;
+            panner.pan.setValueAtTime(panValue, startTime);
+            env.connect(panner);
+            outputNode = panner;
+          }
+
+          mainOsc.connect(env);
+          overtoneOsc.connect(overtoneGain);
+          overtoneGain.connect(env);
+          outputNode.connect(masterGain);
+
+          mainOsc.start(startTime);
+          overtoneOsc.start(startTime);
+          mainOsc.stop(startTime + 3.5);
+          overtoneOsc.stop(startTime + 3.5);
+        });
+      }
+
+      function startCelestialChimes() {
+        if (!unlockAndCreateAudio()) return;
+
+        isPlaying = true;
+        const now = audioCtx.currentTime;
+        masterGain.gain.cancelScheduledValues(now);
+        masterGain.gain.setValueAtTime(Math.max(0.0001, masterGain.gain.value), now);
+        masterGain.gain.exponentialRampToValueAtTime(0.95, now + 0.65);
+
+        musicToggle.setAttribute('aria-pressed', 'true');
+        musicLabel.textContent = 'Chimes: On';
+        musicIconOff.classList.add('hidden');
+        musicIconOn.classList.remove('hidden');
+
+        startWarmLydianPad();
+
+        clearInterval(chimeInterval);
+        playChimeCluster();
+        chimeInterval = setInterval(playChimeCluster, 1250);
+      }
+
+      function stopCelestialChimes() {
+        isPlaying = false;
+        clearInterval(chimeInterval);
+        chimeInterval = null;
+        stopWarmLydianPad();
+
+        if (audioCtx && masterGain) {
+          const now = audioCtx.currentTime;
+          masterGain.gain.cancelScheduledValues(now);
+          masterGain.gain.setValueAtTime(Math.max(0.0001, masterGain.gain.value), now);
+          masterGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.45);
+        }
+
+        musicToggle.setAttribute('aria-pressed', 'false');
+        musicLabel.textContent = 'Chimes: Off';
+        musicIconOff.classList.remove('hidden');
+        musicIconOn.classList.add('hidden');
+      }
+
+      function toggleCelestialChimes() {
+        if (!isPlaying) {
+          startCelestialChimes();
+        } else {
+          stopCelestialChimes();
+        }
+      }
+
+      musicToggle.addEventListener('click', toggleCelestialChimes);
+
+      /* =========================================================
+         D. INTERACTIVE WAX-SEALED ENVELOPE REVEAL
+         ========================================================= */
+      const envelopeOverlay = document.getElementById('envelope-overlay');
+      const envelopeTrigger = document.getElementById('envelope-trigger');
+      const openBtnText = document.getElementById('open-btn-text');
+      const replayEnvelopeBtn = document.getElementById('replay-envelope-btn');
+      const scrollNotifyEl = document.getElementById('scroll-notify');
+      let scrollNotifyTimer = null;
+
+      function showTransientScrollHint() {
+        if (!scrollNotifyEl) return;
+        clearTimeout(scrollNotifyTimer);
+        scrollNotifyEl.classList.remove('opacity-0', 'translate-y-3');
+        scrollNotifyEl.classList.add('opacity-100', 'translate-y-0');
+
+        // Start fade-out so the notification disappears completely within 1 second
+        scrollNotifyTimer = setTimeout(() => {
+          scrollNotifyEl.classList.add('opacity-0', 'translate-y-3');
+          scrollNotifyEl.classList.remove('opacity-100', 'translate-y-0');
+        }, 700);
+      }
+
+      function openEnvelope() {
+        if (envelopeTrigger.classList.contains('opening')) return;
+        envelopeTrigger.classList.add('opening');
+
+        // Automatically unlock and start Celestial Wind Chimes & Pad on click
+        if (!isPlaying) {
+          startCelestialChimes();
+        }
+
+        setTimeout(() => {
+          triggerCelebrationBurst();
+          envelopeOverlay.classList.add('opened');
+          document.body.classList.add('card-revealed');
+          showTransientScrollHint();
+        }, 550);
+      }
+
+      function resetEnvelope() {
+        document.body.classList.remove('card-revealed');
+        envelopeTrigger.classList.remove('opening');
+        envelopeOverlay.classList.remove('opened');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      envelopeTrigger.addEventListener('click', openEnvelope);
+      envelopeTrigger.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          openEnvelope();
+        }
+      });
+      openBtnText.addEventListener('click', openEnvelope);
+      replayEnvelopeBtn.addEventListener('click', resetEnvelope);
+
+      /* =========================================================
+         E. DESKTOP SUBTLE 3D CARD TILT
+         ========================================================= */
+      const cardEl = document.getElementById('invitation-card');
+      cardEl.addEventListener('mousemove', (e) => {
+        if (window.innerWidth < 768) return;
+        const rect = cardEl.getBoundingClientRect();
+        const x = (e.clientX - rect.left) / rect.width - 0.5;
+        const y = (e.clientY - rect.top) / rect.height - 0.5;
+        cardEl.style.transform = `perspective(1100px) rotateY(${x * 3.8}deg) rotateX(${-y * 3.8}deg)`;
+      });
+
+      cardEl.addEventListener('mouseleave', () => {
+        cardEl.style.transform = 'perspective(1100px) rotateY(0deg) rotateX(0deg)';
+      });
+
+      /* =========================================================
+         F. LIVE COUNTDOWN TIMER (21-12-2026 AT 4:30 PM IST)
+         ========================================================= */
+      const targetDate = new Date('2026-12-21T16:30:00+05:30').getTime();
+      const cdDays = document.getElementById('cd-days');
+      const cdHours = document.getElementById('cd-hours');
+      const cdMinutes = document.getElementById('cd-minutes');
+      const cdSeconds = document.getElementById('cd-seconds');
+      const cdStatus = document.getElementById('countdown-status');
+
+      function updateCountdown() {
+        const now = Date.now();
+        const diff = targetDate - now;
+
+        if (diff <= 0) {
+          cdDays.textContent = '00';
+          cdHours.textContent = '00';
+          cdMinutes.textContent = '00';
+          cdSeconds.textContent = '00';
+          cdStatus.textContent = 'Celebrating Niket & Bhumika’s Engagement!';
+          cdStatus.classList.remove('hidden');
+          return;
+        }
+
+        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+        const minutes = Math.floor((diff / (1000 * 60)) % 60);
+        const seconds = Math.floor((diff / 1000) % 60);
+
+        cdDays.textContent = String(days).padStart(2, '0');
+        cdHours.textContent = String(hours).padStart(2, '0');
+        cdMinutes.textContent = String(minutes).padStart(2, '0');
+        cdSeconds.textContent = String(seconds).padStart(2, '0');
+      }
+
+      updateCountdown();
+      setInterval(updateCountdown, 1000);
+
+      /* =========================================================
+         G. SAVE TO CALENDAR (.ICS) & COPY VENUE ADDRESS
+         ========================================================= */
+      const addCalendarBtn = document.getElementById('add-calendar-btn');
+      const copyAddressBtn = document.getElementById('copy-address-btn');
+      const venueFullText = 'Near Thakurwadi Samaj Hall, Thakurwadi, Dahanu';
+
+      addCalendarBtn.addEventListener('click', () => {
+        try {
+          const icsContent = [
+            'BEGIN:VCALENDAR',
+            'VERSION:2.0',
+            'PRODID:-//Niket & Bhumika Engagement//EN',
+            'CALSCALE:GREGORIAN',
+            'BEGIN:VEVENT',
+            'DTSTART:20261221T110000Z',
+            'DTEND:20261221T150000Z',
+            'SUMMARY:Engagement of Niket & Bhumika',
+            'DESCRIPTION:With love and blessings from our families, we joyfully invite you to the engagement of Niket and Bhumika. Come celebrate the beginning of our forever together.',
+            'LOCATION:Near Thakurwadi Samaj Hall, Thakurwadi, Dahanu',
+            'STATUS:CONFIRMED',
+            'END:VEVENT',
+            'END:VCALENDAR',
+          ].join('\r\n');
+
+          const blob = new Blob([icsContent], { type: 'text/calendar;charset=utf-8' });
+          const url = URL.createObjectURL(blob);
+          const link = document.createElement('a');
+          link.href = url;
+          link.download = 'Niket-Bhumika-Engagement.ics';
+          document.body.appendChild(link);
+          link.click();
+          document.body.removeChild(link);
+          URL.revokeObjectURL(url);
+          showToast('Calendar invite (.ics) downloaded!');
+        } catch (err) {
+          showToast('Saved: Monday, 21-12-2026 at 4:30 PM');
+        }
+      });
+
+      copyAddressBtn.addEventListener('click', () => {
+        try {
+          const tempInput = document.createElement('textarea');
+          tempInput.value = venueFullText;
+          tempInput.style.position = 'fixed';
+          tempInput.style.opacity = '0';
+          document.body.appendChild(tempInput);
+          tempInput.select();
+          document.execCommand('copy');
+          document.body.removeChild(tempInput);
+          showToast('Venue address copied to clipboard!');
+        } catch (err) {
+          showToast(venueFullText);
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
